@@ -21,15 +21,23 @@
   alias: Office Auto Lights Toggle
   description: "Manual override for office auto-lights using ZEN30 paddle. Both up/down disable auto-lights temporarily, then re-enable after 1 hour."
   triggers:
-    - trigger: event
-      event_type: zwave_js_value_notification
-      event_data:
-        entity_id: event.office_dimmer_scene_001
+    - trigger: state
+      entity_id: event.office_dimmer_scene_001
+      not_from:
+        - unavailable
+        - unknown
+      not_to:
+        - unavailable
+        - unknown
       id: Paddle Up
-    - trigger: event
-      event_type: zwave_js_value_notification
-      event_data:
-        entity_id: event.office_dimmer_scene_002
+    - trigger: state
+      entity_id: event.office_dimmer_scene_002
+      not_from:
+        - unavailable
+        - unknown
+      not_to:
+        - unavailable
+        - unknown
       id: Paddle Down
     - trigger: state
       entity_id: timer.office_auto_lights_off_timer
