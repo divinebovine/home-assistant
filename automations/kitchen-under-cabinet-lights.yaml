@@ -3,10 +3,12 @@
 #
 # Hardware:
 #   - Zooz ZEN56 RGBW Dimmer (Kitchen Under Cabinet Dimmer)
+#   - Zooz ZEN56 RGBW Dimmer (Butler's Pantry Under Cabinet Dimmer)
 #   - Zooz ZEN35 Scene Controller (Kitchen Scene Controller)
 #
 # Entities:
-#   - light.kitchen_under_cabinet_dimmer          : Under cabinet light
+#   - light.kitchen_under_cabinet_dimmer          : Kitchen under cabinet light
+#   - light.butler_s_pantry_under_cabinet_dimmer  : Butler's pantry under cabinet light
 #   - node_id 10 (Kitchen Scene Controller)      : ZEN35 scene controller
 #
 # Button Behavior:
@@ -20,7 +22,7 @@
 
 - id: kitchen_under_cabinet_lights_control
   alias: Kitchen - Under Cabinet Lights Control
-  description: "Controls under cabinet lights via ZEN35 scene controller. Button 1 raises brightness, button 3 lowers to off."
+  description: "Controls kitchen and butler's pantry under cabinet lights via ZEN35 scene controller. Button 1 raises brightness, button 3 lowers to off."
   triggers:
     - trigger: event
       event_type: zwave_js_value_notification
@@ -74,7 +76,9 @@
           sequence:
             - action: light.turn_on
               target:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
               data:
                 brightness_pct: 100
                 transition: 1
@@ -86,7 +90,9 @@
           sequence:
             - action: zwave_js.invoke_cc_api
               data:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
                 command_class: 38
                 endpoint: 0
                 method_name: startLevelChange
@@ -102,7 +108,9 @@
           sequence:
             - action: zwave_js.invoke_cc_api
               data:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
                 command_class: 38
                 endpoint: 0
                 method_name: stopLevelChange
@@ -115,7 +123,9 @@
           sequence:
             - action: light.turn_off
               target:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
               data:
                 transition: 1
 
@@ -126,7 +136,9 @@
           sequence:
             - action: zwave_js.invoke_cc_api
               data:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
                 command_class: 38
                 endpoint: 0
                 method_name: startLevelChange
@@ -142,7 +154,9 @@
           sequence:
             - action: zwave_js.invoke_cc_api
               data:
-                entity_id: light.kitchen_under_cabinet_dimmer
+                entity_id:
+                  - light.kitchen_under_cabinet_dimmer
+                  - light.butler_s_pantry_under_cabinet_dimmer
                 command_class: 38
                 endpoint: 0
                 method_name: stopLevelChange
